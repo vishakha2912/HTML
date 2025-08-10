@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishakha Surwase - AI Engineer & Data Scientist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #ffffff;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #1a1a2e 75%, #16213e 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-robot {
+            width: 50px;
+            height: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-robot {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(145deg, #4ecdc4, #45b7d1);
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: navRobotFloat 3s ease-in-out infinite;
+        }
+
+        .nav-robot-antennas {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-antenna {
+            width: 2px;
+            height: 10px;
+            background: #ff6b6b;
+            border-radius: 1px;
+        }
+
+        .nav-antenna::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -2px;
+            width: 6px;
+            height: 6px;
+            background: #feca57;
+            border-radius: 50%;
+            animation: antennaGlow 2s ease-in-out infinite;
+        }
+
+        .nav-robot-eyes {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+        }
+
+        .nav-eye {
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            position: relative;
+            animation: robotBlink 4s infinite;
+        }
+
+        .nav-eye::after {
+            content: '';
+            position: absolute;
+            top: 1px;
+            left: 1px;
+            width: 6px;
+            height: 6px;
+            background: #333;
+            border-radius: 50%;
+            animation: eyeMove 2s ease-in-out infinite;
+        }
+
+        .nav-robot-mouth {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 8px;
+            border: 2px solid #fff;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .nav-robot-arm {
+            position: absolute;
+            top: 25px;
+            left: -12px;
+            width: 8px;
+            height: 20px;
+            background: #96ceb4;
+            border-radius: 4px;
+            transform-origin: top center;
+            animation: navWave 2s ease-in-out infinite;
+        }
+
+        .nav-robot-arm::after {
+            content: '👋';
+            position: absolute;
+            top: 18px;
+            left: -5px;
+            font-size: 12px;
+            animation: navHandWave 2s ease-in-out infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b6b;
+        }
+
+        /* Robotic Agent */
+        .robot-agent {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .robot-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .robot {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #4ecdc4, #45b7d1);
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            animation: robotFloat 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        .robot:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+
+        .robot-eyes {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .robot-eye {
+            width: 12px;
+            height: 12px;
+            background: #fff;
+            border-radius: 50%;
+            position: relative;
+            animation: robotBlink 4s infinite;
+        }
+
+        .robot-eye::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 8px;
+            height: 8px;
+            background: #333;
+            border-radius: 50%;
+            animation: eyeMove 2s ease-in-out infinite;
+        }
+
+        .robot-mouth {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 10px;
+            border: 2px solid #fff;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .robot-antennas {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+        }
+
+        .robot-antenna {
+            width: 2px;
+            height: 12px;
+            background: #ff6b6b;
+            border-radius: 1px;
+        }
+
+        .robot-antenna::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -2px;
+            width: 6px;
+            height: 6px;
+            background: #feca57;
+            border-radius: 50%;
+            animation: antennaGlow 2s ease-in-out infinite;
+        }
+
+        .speech-bubble {
+            position: absolute;
+            bottom: 90px;
+            right: -10px;
+            background: #fff;
+            color: #333;
+            padding: 12px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            right: 20px;
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 8px solid #fff;
+        }
+
+        .robot-agent:hover .speech-bubble {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+        }
+
+        /* Floating particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) { background: rgba(255, 107, 107, 0.3); }
+        .particle:nth-child(2) { background: rgba(78, 205, 196, 0.3); }
+        .particle:nth-child(3) { background: rgba(69, 183, 209, 0.3); }
+        .particle:nth-child(4) { background: rgba(150, 206, 180, 0.3); }
+        .particle:nth-child(5) { background: rgba(254, 202, 87, 0.3); }
+        .particle:nth-child(6) { background: rgba(255, 107, 107, 0.3); }
+        .particle:nth-child(7) { background: rgba(78, 205, 196, 0.3); }
+        .particle:nth-child(8) { background: rgba(69, 183, 209, 0.3); }
+        .particle:nth-child(9) { background: rgba(254, 202, 87, 0.3); }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+            background: #1a1a2e;
+            color: #ffffff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ffffff;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-text .quote {
+            font-style: italic;
+            font-size: 1.3rem;
+            color: #ff6b6b;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #ff6b6b;
+            backdrop-filter: blur(10px);
+        }
+
+        /* About Visual - Main Robot */
+        .about-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1));
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .main-robot {
+            position: relative;
+            width: 200px;
+            height: 300px;
+            margin-bottom: 1.5rem;
+        }
+
+        .robot-head {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #4ecdc4, #45b7d1);
+            border-radius: 50% 50% 45% 45%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .robot-antennas-main {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .antenna-main {
+            width: 3px;
+            height: 15px;
+            background: #ff6b6b;
+            border-radius: 2px;
+        }
+
+        .antenna-main::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -3px;
+            width: 9px;
+            height: 9px;
+            background: #feca57;
+            border-radius: 50%;
+            animation: antennaGlow 2s ease-in-out infinite;
+        }
+
+        .robot-face {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .robot-eyes-main {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .eye-main {
+            width: 15px;
+            height: 15px;
+            background: #fff;
+            border-radius: 50%;
+            position: relative;
+            animation: robotBlink 4s infinite;
+        }
+
+        .eye-main::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 9px;
+            height: 9px;
+            background: #333;
+            border-radius: 50%;
+            animation: eyeMove 3s ease-in-out infinite;
+        }
+
+        .robot-mouth-main {
+            width: 25px;
+            height: 12px;
+            border: 3px solid #fff;
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .robot-body {
+            position: absolute;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 120px;
+            background: linear-gradient(145deg, #ff6b6b, #ff8a80);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .robot-chest {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .chest-light {
+            width: 20px;
+            height: 20px;
+            background: #feca57;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(254, 202, 87, 0.8);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .chest-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .panel-line {
+            width: 40px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 1px;
+        }
+
+        .robot-arms {
+            position: absolute;
+            top: 80px;
+            width: 100%;
+            height: 80px;
+        }
+
+        .robot-arm {
+            position: absolute;
+            width: 25px;
+            height: 60px;
+        }
+
+        .left-arm {
+            left: -30px;
+            transform-origin: top center;
+        }
+
+        .right-arm {
+            right: -30px;
+        }
+
+        .upper-arm {
+            width: 25px;
+            height: 35px;
+            background: linear-gradient(145deg, #96ceb4, #85c0a3);
+            border-radius: 12px;
+            margin-bottom: 5px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .lower-arm {
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(145deg, #4ecdc4, #45b7d1);
+            border-radius: 10px;
+            margin: 0 auto 5px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .robot-hand {
+            width: 18px;
+            height: 18px;
+            background: #feca57;
+            border-radius: 50%;
+            margin: 0 auto;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .waving-hand {
+            animation: waveHand 1.5s ease-in-out infinite;
+        }
+
+        .hand-wave {
+            position: absolute;
+            top: -5px;
+            left: -10px;
+            font-size: 1.5rem;
+            animation: wave 1.5s ease-in-out infinite;
+        }
+
+        .robot-legs {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .robot-leg {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .upper-leg {
+            width: 20px;
+            height: 40px;
+            background: linear-gradient(145deg, #96ceb4, #85c0a3);
+            border-radius: 10px;
+            margin-bottom: 5px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .lower-leg {
+            width: 15px;
+            height: 35px;
+            background: linear-gradient(145deg, #4ecdc4, #45b7d1);
+            border-radius: 8px;
+            margin-bottom: 5px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        .robot-foot {
+            width: 25px;
+            height: 12px;
+            background: #feca57;
+            border-radius: 6px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-info-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-info-section h3 {
+            font-size: 2rem;
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info-section p {
+            font-size: 1.1rem;
+            color: #cccccc;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 4px solid transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-card:nth-child(1) { border-top-color: #ff6b6b; }
+        .contact-card:nth-child(2) { border-top-color: #4ecdc4; }
+        .contact-card:nth-child(3) { border-top-color: #45b7d1; }
+        .contact-card:nth-child(4) { border-top-color: #feca57; }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-details h4 {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-details p {
+            color: #cccccc;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .social-links {
+            margin-top: 3rem;
+        }
+
+        .social-links h4 {
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 12px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .social-btn.email {
+            background: linear-gradient(135deg, #ff6b6b, #ff8a80);
+        }
+
+        .social-btn.phone {
+            background: linear-gradient(135deg, #4ecdc4, #80cbc4);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .contact-item {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Skills Section */
+        #skills {
+            background: #16213e;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-category h3 {
+            color: #ff6b6b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        /* Education Section */
+        .education-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .education-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1);
+        }
+
+        .education-item {
+            position: relative;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            margin-left: 1rem;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .education-item h3 {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-item p {
+            color: #cccccc;
+        }
+
+        .education-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.2);
+        }
+
+        .education-item::before {
+            content: '';
+            position: absolute;
+            left: -1.75rem;
+            top: 1.5rem;
+            width: 12px;
+            height: 12px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+        }
+
+        /* Projects Section */
+        #projects {
+            background: #16213e;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+        }
+
+        .project-body p {
+            color: #cccccc;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-type {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Certifications Section */
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border-left: 4px solid #4ecdc4;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cert-item h3 {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-item p {
+            color: #cccccc;
+        }
+
+        .cert-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.2);
+            border-left-color: #ff6b6b;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f1419;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes robotFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes robotBlink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        @keyframes eyeMove {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(2px, -1px); }
+            50% { transform: translate(-1px, 1px); }
+            75% { transform: translate(1px, -2px); }
+        }
+
+        @keyframes antennaGlow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        @keyframes waveHand {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(20deg); }
+            75% { transform: rotate(-20deg); }
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(20deg); }
+            75% { transform: rotate(-15deg); }
+        }
+
+        @keyframes navRobotFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes navWave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(30deg); }
+            75% { transform: rotate(-30deg); }
+        }
+
+        @keyframes navHandWave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(20deg); }
+            75% { transform: rotate(-20deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-robot">
+                    <div class="nav-robot">
+                        <div class="nav-robot-antennas">
+                            <div class="nav-antenna"></div>
+                            <div class="nav-antenna"></div>
+                        </div>
+                        <div class="nav-robot-eyes">
+                            <div class="nav-eye"></div>
+                            <div class="nav-eye"></div>
+                        </div>
+                        <div class="nav-robot-mouth"></div>
+                        <div class="nav-robot-arm"></div>
+                    </div>
+                </div>
+                Vishakha Surwase
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="particles">
+            <div class="particle" style="width: 4px; height: 4px; left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="width: 6px; height: 6px; left: 20%; animation-delay: 1s;"></div>
+            <div class="particle" style="width: 8px; height: 8px; left: 30%; animation-delay: 2s;"></div>
+            <div class="particle" style="width: 5px; height: 5px; left: 40%; animation-delay: 3s;"></div>
+            <div class="particle" style="width: 7px; height: 7px; left: 50%; animation-delay: 4s;"></div>
+            <div class="particle" style="width: 4px; height: 4px; left: 60%; animation-delay: 5s;"></div>
+            <div class="particle" style="width: 6px; height: 6px; left: 70%; animation-delay: 2s;"></div>
+            <div class="particle" style="width: 8px; height: 8px; left: 80%; animation-delay: 1s;"></div>
+            <div class="particle" style="width: 5px; height: 5px; left: 90%; animation-delay: 3s;"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Vishakha Surwase</h1>
+            <p class="subtitle">AI Engineer & Data Scientist</p>
+            <a href="#about" class="cta-button">Explore My Work</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title fade-in">About Me</h2>
+            <div class="about-content fade-in">
+                <div class="about-text">
+                    <p class="quote">"Innovative engineer with a track record of solving complex problems using advanced computational techniques and tools."</p>
+                    <p>I'm a passionate AI and Data Science student at Datta Meghe College of Engineering, with a strong foundation in programming, machine learning, and data analytics. My journey in technology has been driven by curiosity and a desire to create meaningful solutions that can make a real impact.</p>
+                    <p>With hands-on experience in various programming languages and frameworks, I've worked on diverse projects ranging from IoT solutions to healthcare systems. My goal is to leverage artificial intelligence and data science to solve real-world problems and contribute to technological advancement.</p>
+                </div>
+                <div style="display: flex; justify-content: center; align-items: center; background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(78, 205, 196, 0.1)); padding: 2rem; border-radius: 15px; backdrop-filter: blur(10px);">
+                    <div style="text-align: center;">
+                        <div style="width: 200px; height: 200px; background: linear-gradient(135deg, #ff6b6b, #4ecdc4); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                            <span style="font-size: 4rem; color: white;">👩‍💻</span>
+                        </div>
+                        <h3 style="color: #ff6b6b; margin-bottom: 0.5rem;">AI Engineer & Data Scientist</h3>
+                        <p style="color: #cccccc; font-size: 1.1rem;">Building the future with AI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title fade-in">Technical Skills</h2>
+            <div class="skills-grid fade-in">
+                <div class="skill-category">
+                    <h3>Frontend Development</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">C</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Kotlin</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Database & Backend</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">React Native</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>Data Science & AI</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Data Science</span>
+                        <span class="skill-tag">Machine Learning</span>
+                        <span class="skill-tag">Deep Learning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title fade-in">Education</h2>
+            <div class="education-timeline fade-in">
+                <div class="education-item">
+                    <h3>B.E. Artificial Intelligence and Data Science</h3>
+                    <p><strong>Datta Meghe College of Engineering</strong></p>
+                    <p>2022 - 2026</p>
+                </div>
+                <div class="education-item">
+                    <h3>Higher Secondary Certificate (HSC)</h3>
+                    <p><strong>Smt. Sushiladevi Deshmukh Junior College, Airoli</strong></p>
+                </div>
+                <div class="education-item">
+                    <h3>Secondary School Certificate (SSC)</h3>
+                    <p><strong>Chartered English School, Airoli</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title fade-in">Projects</h2>
+            <div class="projects-grid fade-in">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Wireless Fan</h3>
+                        <p class="project-type">Electromagnetic Induction</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Innovative fan design that works on magnetic induction principles to produce electricity, demonstrating sustainable energy solutions.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Automatic Fish Feeder</h3>
+                        <p class="project-type">Arduino-based IoT Project</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Automated fish feeding system for aquariums with programmable feeding schedules using Arduino technology.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Medibase</h3>
+                        <p class="project-type">Centralized Healthcare System</p>
+                    </div>
+                    <div class="project-body">
+                        <p>A comprehensive healthcare management system focused on improving data privacy and ensuring secure information handling.</p>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Data Science Projects</h3>
+                        <p class="project-type">Machine Learning & Analytics</p>
+                    </div>
+                    <div class="project-body">
+                        <p>Multiple projects including sales prediction and spam detection using advanced machine learning algorithms and data analysis techniques.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications">
+        <div class="container">
+            <h2 class="section-title fade-in">Certifications & Experience</h2>
+            <div class="certifications-grid fade-in">
+                <div class="cert-item">
+                    <h3>Data Science Internship</h3>
+                    <p><strong>Oasis Infobyte</strong> - 1 Month</p>
+                    <p>Completed projects on sales prediction and spam detection</p>
+                </div>
+                <div class="cert-item">
+                    <h3>Android Developer Virtual Internship</h3>
+                    <p><strong>Google For Developers</strong></p>
+                </div>
+                <div class="cert-item">
+                    <h3>Data Analytics and Visualization Job Simulation</h3>
+                    <p>Practical experience in data analytics workflows</p>
+                </div>
+                <div class="cert-item">
+                    <h3>Innovating with Data and Google Cloud</h3>
+                    <p>Cloud-based data processing and analytics</p>
+                </div>
+                <div class="cert-item">
+                    <h3>Learn MySQL for Beginners</h3>
+                    <p><strong>Udemy</strong> - Database management and queries</p>
+                </div>
+                <div class="cert-item">
+                    <h3>Deep Learning Mastery</h3>
+                    <p><strong>Udemy</strong> - Advanced neural networks and AI</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title fade-in">Contact Me</h2>
+            <div class="contact-content fade-in">
+                <div class="contact-info-section">
+                    <h3>Let's Connect!</h3>
+                    <p>I'm always excited to discuss new opportunities, collaborate on innovative projects, or simply chat about the latest in AI and technology.</p>
+                    
+                    <div class="contact-grid">
+                        <div class="contact-card">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-details">
+                                <h4>Location</h4>
+                                <p>Pandhari Nagar, Digha Airoli<br>Navi Mumbai 400708</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-details">
+                                <h4>Phone</h4>
+                                <p>+91 9619157630</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon">✉️</div>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <p>vishakhasurwase92@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon">🗣️</div>
+                            <div class="contact-details">
+                                <h4>Languages</h4>
+                                <p>English, Hindi, Marathi</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <h4>Find me online</h4>
+                        <div class="social-buttons">
+                            <a href="mailto:vishakhasurwase92@gmail.com" class="social-btn email">
+                                <span>📧</span> Email
+                            </a>
+                            <a href="tel:+919619157630" class="social-btn phone">
+                                <span>📱</span> Call
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Vishakha Surwase. All rights reserved.</p>
+            <p>Passionate about AI, Data Science, and Innovation</p>
+        </div>
+    </footer>
+
+    <!-- Robotic Agent -->
+    <div class="robot-agent">
+        <div class="robot-container">
+            <div class="speech-bubble">Hi there! 👋</div>
+            <div class="robot">
+                <div class="robot-antennas">
+                    <div class="robot-antenna"></div>
+                    <div class="robot-antenna"></div>
+                </div>
+                <div class="robot-eyes">
+                    <div class="robot-eye"></div>
+                    <div class="robot-eye"></div>
+                </div>
+                <div class="robot-mouth"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Header background on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(26, 26, 46, 0.98)';
+                header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.3)';
+            } else {
+                header.style.background = 'rgba(26, 26, 46, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Add floating animation to particles
+        document.querySelectorAll('.particle').forEach((particle, index) => {
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 6 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        });
+
+        // Add typing effect to hero title
+        const heroTitle = document.querySelector('.hero h1');
+        const text = heroTitle.textContent;
+        heroTitle.textContent = '';
+        
+        let i = 0;
+        const typeWriter = () => {
+            if (i < text.length) {
+                heroTitle.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        };
+        
+        setTimeout(typeWriter, 1000);
+
+        // Robot Agent Interactions
+        const robotAgent = document.querySelector('.robot-agent');
+        const speechBubble = document.querySelector('.speech-bubble');
+        
+        const greetings = [
+            "Hi there! 👋",
+            "Hello! 🤖",
+            "Welcome! ✨",
+            "How can I help? 💡",
+            "Nice to meet you! 😊",
+            "Exploring my skills? 🚀"
+        ];
+
+        let currentGreeting = 0;
+
+        robotAgent.addEventListener('mouseenter', () => {
+            speechBubble.textContent = greetings[currentGreeting];
+            currentGreeting = (currentGreeting + 1) % greetings.length;
+        });
+
+        robotAgent.addEventListener('click', () => {
+            // Scroll to contact section
+            document.querySelector('#contact').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
